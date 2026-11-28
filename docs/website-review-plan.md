@@ -118,10 +118,9 @@ belong in the member handbook, which members already receive. The public page
 answers "how do I reach the association"; the handbook answers "how do I reach
 Robert."
 
-The address currently on the site is a **placeholder**:
-`dmra.eastham@example.com`. `example.com` is reserved for documentation, so
-nothing sent to it can reach a real inbox by mistake. Swapping in the real
-mailbox is one line — `CONTACT_EMAIL` in `src/consts.ts`.
+**Resolved:** the shared mailbox is `DMRAEastham@gmail.com`, set in
+`CONTACT_EMAIL` in `src/consts.ts`. The same address is printed on the
+application PDF, so the two need changing together.
 
 **Why not a contact form.** This is a static site with no backend, so a form
 needs a third-party service — another account, another dependency, its own spam
@@ -258,7 +257,7 @@ test is whether each link does a different job at a different scroll depth.
 
 1. **The Google Form itself** — the Apply button points at a placeholder until it exists.
 2. **Which mailing address** the officer's reply should give for checks.
-3. **Real shared mailbox address** — the site shows a placeholder.
+3. ~~Real shared mailbox address~~ — done: `DMRAEastham@gmail.com`.
 4. **Venmo decision** — whether it goes on the site at all, and under which kind
    of Venmo account.
 

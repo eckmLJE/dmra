@@ -98,11 +98,11 @@ export const OFFICERS: readonly Officer[] = [
 ];
 
 /**
- * PLACEHOLDER — replace with the real shared association mailbox once it
- * exists. example.com is reserved for documentation, so nothing sent here can
- * reach a real inbox by accident.
+ * The association's shared mailbox, published for general enquiries in place
+ * of any officer's personal address. Also printed on the application PDF, so
+ * change both together.
  */
-export const CONTACT_EMAIL = 'dmra.eastham@example.com';
+export const CONTACT_EMAIL = 'DMRAEastham@gmail.com';
 
 /** Annual dues. Playing members may use the courts; supporting members fund
  *  the association without playing. */
