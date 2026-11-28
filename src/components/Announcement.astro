@@ -4,12 +4,15 @@
  * src/consts.ts; edit the wording below for a different notice (a work day, a
  * court closure, the annual picnic).
  */
-import { DUES_SEASON, url } from '../consts';
+import { DUES_SEASON, RENEWALS_OPEN, url } from '../consts';
 
 // Assembled here rather than inline: Prettier wraps long lines between an
 // expression and the text after it, and Astro drops the whitespace at that
 // break, silently gluing the words together.
-const message = `Now accepting renewals and new applications for ${DUES_SEASON} season.`;
+const message = RENEWALS_OPEN
+  ? `Now accepting renewals and new applications for ${DUES_SEASON} season.`
+  : `Now accepting new applications for ${DUES_SEASON} season.`;
+const linkText = RENEWALS_OPEN ? 'Apply or renew' : 'Apply for membership';
 ---
 
 <aside aria-label="Announcement" class="bg-brand-700 text-white">
@@ -20,7 +23,7 @@ const message = `Now accepting renewals and new applications for ${DUES_SEASON} 
         href={url('/membership/')}
         class="text-brand-50 underline underline-offset-4 hover:text-white"
       >
-        Apply or renew
+        {linkText}
       </a>.
     </p>
   </div>
