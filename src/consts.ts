@@ -57,8 +57,9 @@ export const FACILITIES: readonly Facility[] = [
       'Dedicated pickleball courts',
       'Several self-organizing groups use the courts, as well as many individuals',
       'Court reservations can be made online up to six days in advance',
-      'Parking for 10 cars — we encourage car pooling',
-      'Bike rack, with access from the Rail Trail',
+      'Locked portable toilet',
+      // "\n" starts a new line within the same bubble.
+      'Parking for 10 cars — we encourage carpooling\nAccess from Rail Trail, bike rack',
     ],
   },
   {
