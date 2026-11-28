@@ -38,6 +38,7 @@ export interface Facility {
   readonly sport: Sport;
   readonly courts: string;
   readonly address: string;
+  /** One string per bubble. A "\n" inside a string starts a new line within it. */
   readonly features: readonly string[];
 }
 
@@ -53,13 +54,12 @@ export const FACILITIES: readonly Facility[] = [
     courts: '3 courts',
     address: '345 Ireland Way, Eastham, MA 02642',
     features: [
-      'Three recently renovated courts with permanent posts and nets',
-      'Dedicated pickleball courts',
+      'Three recently renovated, dedicated pickleball courts with permanent posts and nets',
       'Several self-organizing groups use the courts, as well as many individuals',
       'Court reservations can be made online up to six days in advance',
       'Locked portable toilet',
-      // "\n" starts a new line within the same bubble.
-      'Parking for 10 cars — we encourage carpooling\nAccess from Rail Trail, bike rack',
+      'Parking for 10 cars — we encourage carpooling',
+      'Access from Rail Trail, bike rack',
     ],
   },
   {
