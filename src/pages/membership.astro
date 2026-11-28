@@ -5,6 +5,7 @@ import {
   CONTACT_EMAIL,
   DUES_SEASON,
   GUEST_FEE,
+  GUEST_FEE_PAGE,
   GUEST_VISITS_PER_SEASON,
   MEMBERSHIP_FORM_URL,
   ORG_NAME,
@@ -83,12 +84,24 @@ const STEPS = [
       }
     </dl>
 
-    <p class="mt-4 rounded-xl border border-slate-200 p-6 text-slate-600">
-      <span class="text-sm font-medium tracking-wide text-slate-500 uppercase">
-        Guest fee
-      </span><br />
-      {guestFeeTerms}
-    </p>
+    <div
+      class="mt-4 flex flex-col gap-3 rounded-xl border border-slate-200 p-6 text-slate-600 sm:flex-row sm:items-end sm:justify-between"
+    >
+      <p>
+        <span
+          class="text-sm font-medium tracking-wide text-slate-500 uppercase"
+        >
+          Guest fee
+        </span><br />
+        {guestFeeTerms}
+      </p>
+      <a
+        href={url(GUEST_FEE_PAGE)}
+        class="text-brand-700 hover:text-brand-900 shrink-0 text-sm font-semibold underline underline-offset-4"
+      >
+        Pay a guest fee
+      </a>
+    </div>
 
     {
       RENEWALS_OPEN && (

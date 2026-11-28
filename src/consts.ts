@@ -114,6 +114,10 @@ export const GUEST_FEE = '$15';
 /** Maximum guest visits one membership may host in a season. */
 export const GUEST_VISITS_PER_SEASON = 8;
 
+/** The page explaining how to pay a guest fee, linked from the header button
+ *  and the Membership page's guest fee card. */
+export const GUEST_FEE_PAGE = '/guest-fee/';
+
 /** The membership year the published dues apply to. */
 export const DUES_SEASON = '2027';
 
@@ -129,9 +133,9 @@ export const RENEWALS_OPEN = true;
 export const RENEWAL_DUE_DATE = 'April 1, 2027';
 
 /**
- * The association's Venmo business profile, shown on the Membership page's
- * renewal card while RENEWALS_OPEN is true, and printed on the application
- * PDF. Shown as plain text as well as a link: Venmo's brand guidelines ask for
+ * The association's Venmo business profile, shown on the guest fee page, on
+ * the Membership page's renewal card while RENEWALS_OPEN is true, and printed
+ * on the application PDF. Shown as plain text as well as a link: Venmo's brand guidelines ask for
  * the word "Venmo" in running text rather than their logo, and a visible
  * handle lets a member check it before paying.
  */

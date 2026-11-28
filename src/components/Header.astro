@@ -1,5 +1,11 @@
 ---
-import { BOOKING_URL, NAV_LINKS, SITE_TITLE, url } from '../consts';
+import {
+  BOOKING_URL,
+  GUEST_FEE_PAGE,
+  NAV_LINKS,
+  SITE_TITLE,
+  url,
+} from '../consts';
 
 const { pathname } = Astro.url;
 
@@ -18,10 +24,11 @@ const isCurrent = (href: string): boolean =>
     >
       {SITE_TITLE}
     </a>
-    <nav aria-label="Main">
-      <ul
-        class="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium"
-      >
+    <nav
+      aria-label="Main"
+      class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium"
+    >
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
         {
           NAV_LINKS.map((link) => (
             <li>
@@ -35,12 +42,27 @@ const isCurrent = (href: string): boolean =>
             </li>
           ))
         }
+      </ul>
+      {
+        /* The buttons wrap together as a pair. Both carry a border so they come
+        out the same height. */
+      }
+      <ul class="flex flex-wrap items-center gap-3">
+        <li>
+          <a
+            href={url(GUEST_FEE_PAGE)}
+            aria-current={isCurrent(GUEST_FEE_PAGE) ? 'page' : undefined}
+            class="border-brand-600 text-brand-700 hover:bg-brand-50 aria-[current=page]:bg-brand-50 inline-block rounded-md border bg-white px-3.5 py-1.5 font-semibold"
+          >
+            Pay guest fee
+          </a>
+        </li>
         <li>
           <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener"
-            class="bg-brand-600 hover:bg-brand-700 inline-block rounded-md px-3.5 py-1.5 font-semibold text-white"
+            class="border-brand-600 bg-brand-600 hover:border-brand-700 hover:bg-brand-700 inline-block rounded-md border px-3.5 py-1.5 font-semibold text-white"
           >
             Book a court
           </a>
