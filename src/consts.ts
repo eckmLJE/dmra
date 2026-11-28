@@ -147,6 +147,13 @@ export const BOOKING_URL = 'https://dmra.allbooked.com';
 export const MEMBERSHIP_FORM_URL =
   'https://example.com/dmra-membership-application';
 
+/**
+ * The printable application, served from public/. Each season, replace the
+ * file but keep its name, so links people already have keep working and
+ * always fetch the current form.
+ */
+export const APPLICATION_PDF = '/DMRA-membership-application.pdf';
+
 /** Postal address, shown in the footer of every page. One line per element. */
 export const MAILING_ADDRESS: readonly string[] = [
   'DMRA',
