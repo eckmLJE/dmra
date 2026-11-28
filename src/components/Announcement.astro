@@ -9,7 +9,7 @@ import { DUES_SEASON, url } from '../consts';
 // Assembled here rather than inline: Prettier wraps long lines between an
 // expression and the text after it, and Astro drops the whitespace at that
 // break, silently gluing the words together.
-const message = `Now accepting new applications for ${DUES_SEASON} season.`;
+const message = `Now accepting renewals and new applications for ${DUES_SEASON} season.`;
 ---
 
 <aside aria-label="Announcement" class="bg-brand-700 text-white">
@@ -20,7 +20,7 @@ const message = `Now accepting new applications for ${DUES_SEASON} season.`;
         href={url('/membership/')}
         class="text-brand-50 underline underline-offset-4 hover:text-white"
       >
-        Apply for membership
+        Apply or renew
       </a>.
     </p>
   </div>
