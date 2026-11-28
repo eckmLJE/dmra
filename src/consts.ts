@@ -117,10 +117,11 @@ export const GUEST_VISITS_PER_SEASON = 8;
 export const DUES_SEASON = '2027';
 
 /**
- * The association's Venmo business profile. Shown as plain text as well as a
- * link: Venmo's brand guidelines ask for the word "Venmo" in running text
- * rather than their logo, and a visible handle lets a member check it against
- * what the board told them before paying.
+ * The association's Venmo business profile. Not currently shown anywhere on
+ * the site; kept for when renewal payment instructions return to the
+ * announcement bar. When shown, use it as plain text as well as a link: Venmo's
+ * brand guidelines ask for the word "Venmo" in running text rather than their
+ * logo, and a visible handle lets a member check it before paying.
  */
 export const VENMO_HANDLE = 'DMRA_Tennis_Pickleball_2026';
 export const VENMO_URL = `https://venmo.com/u/${VENMO_HANDLE}`;
