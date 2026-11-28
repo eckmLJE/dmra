@@ -119,7 +119,8 @@ export const DUES_SEASON = '2027';
 
 /**
  * Switch for the renewal window. While true, the Membership page shows a
- * renewal card near the top and the announcement bar mentions renewals. Set to
+ * renewal card just above How to join, and the announcement bar mentions
+ * renewals. Set to
  * false when renewals close; both go back to new applications only.
  */
 export const RENEWALS_OPEN = true;

@@ -38,11 +38,11 @@ const TIERS = [
 ];
 
 const renewHeading = `Already a member? Renew for ${DUES_SEASON}`;
-const renewTerms = `Existing members can renew by Venmo: ${PLAYING_DUES} for a playing membership or ${SUPPORTING_DUES} for a supporting membership. Fees are due ${RENEWAL_DUE_DATE}.`;
+const renewTerms = `Existing members can renew by Venmo, paying the fee shown above for your membership. Fees are due ${RENEWAL_DUE_DATE}.`;
 
 const STEPS = [
-  'Fill out the membership application.',
-  'An officer reviews it and emails you back with the ways to pay.',
+  'Complete your application online through the link below, or print and mail to our PO Box.',
+  "You'll be contacted via email by a board member with the status of your application and payment options.",
   'Pay by Venmo, or mail a check. Your membership starts once payment is received.',
 ];
 ---
@@ -69,11 +69,32 @@ const STEPS = [
       </a>.
     </p>
 
+    <dl class="mt-10 grid gap-4 sm:grid-cols-2">
+      {
+        TIERS.map((tier) => (
+          <div class="rounded-xl border border-slate-200 p-6">
+            <dt class="text-sm font-medium tracking-wide text-slate-500 uppercase">
+              {tier.name}
+            </dt>
+            <dd class="text-brand-900 mt-2 text-3xl font-bold">{tier.price}</dd>
+            <dd class="mt-2 text-slate-600">{tier.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <p class="mt-4 rounded-xl border border-slate-200 p-6 text-slate-600">
+      <span class="text-sm font-medium tracking-wide text-slate-500 uppercase">
+        Guest fee
+      </span><br />
+      {guestFeeTerms}
+    </p>
+
     {
       RENEWALS_OPEN && (
         <section
           aria-labelledby="renew-heading"
-          class="border-brand-600 mt-8 rounded-xl border-2 bg-white p-6 sm:p-8"
+          class="border-brand-600 mt-12 rounded-xl border-2 bg-white p-6 sm:p-8"
         >
           <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
             Renewals open
@@ -120,29 +141,24 @@ const STEPS = [
       )
     }
 
-    <dl class="mt-10 grid gap-4 sm:grid-cols-2">
-      {
-        TIERS.map((tier) => (
-          <div class="rounded-xl border border-slate-200 p-6">
-            <dt class="text-sm font-medium tracking-wide text-slate-500 uppercase">
-              {tier.name}
-            </dt>
-            <dd class="text-brand-900 mt-2 text-3xl font-bold">{tier.price}</dd>
-            <dd class="mt-2 text-slate-600">{tier.detail}</dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <p class="mt-4 rounded-xl border border-slate-200 p-6 text-slate-600">
-      <span class="text-sm font-medium tracking-wide text-slate-500 uppercase">
-        Guest fee
-      </span><br />
-      {guestFeeTerms}
-    </p>
-
-    <section class="bg-brand-50 mt-12 rounded-xl p-6 sm:p-8">
-      <h2 class="text-2xl font-bold tracking-tight text-slate-900">
+    {
+      /* While renewals are open, the two cards sit together as a pair: one for
+        existing members, one for new ones. */
+    }
+    <section
+      aria-labelledby="join-heading"
+      class:list={[
+        'bg-brand-50 rounded-xl p-6 sm:p-8',
+        RENEWALS_OPEN ? 'mt-4' : 'mt-12',
+      ]}
+    >
+      <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+        New members
+      </p>
+      <h2
+        id="join-heading"
+        class="mt-2 text-2xl font-bold tracking-tight text-slate-900"
+      >
         How to join
       </h2>
       <ol class="mt-5 grid gap-4 text-slate-700 sm:grid-cols-3">
@@ -192,8 +208,7 @@ const STEPS = [
         </a>
       </div>
       <p class="mt-4 text-sm text-slate-600">
-        You are not asked to pay anything when you apply. Payment details come
-        later, in the officer's reply.
+        Please don't send payment until your application is approved.
       </p>
     </section>
 
